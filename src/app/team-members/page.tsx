@@ -48,7 +48,7 @@ export default async function TeamMembersPage() {
       <section className="relative overflow-hidden bg-[var(--color-ink)] pb-20 pt-12 text-white md:pt-20">
         <div className="pointer-events-none absolute -left-40 top-20 h-[460px] w-[460px] rounded-full bg-[var(--color-brand)] opacity-25 blur-[120px]" />
         <div className="container-max relative grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
-          <div>
+          <div> 
             <nav className="flex items-center gap-1.5 text-sm text-white/60"><Link href="/about-us" className="hover:underline">About us</Link><span>/</span><span className="text-white">Team leaders</span></nav>
             <h1 className="mt-5 font-display font-extrabold" style={{ fontSize: "clamp(2.6rem,5.6vw,4.6rem)", lineHeight: 1.02, letterSpacing: "-0.04em" }}>{HERO.title}</h1>
             <p className="mt-6 max-w-[52ch] text-lg text-white/70">{HERO.tagline}</p>

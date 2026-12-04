@@ -189,7 +189,7 @@ export function HeroView({ company, hero }: { company: Company; hero: Defaults["
           {/* Eyebrow pill */}
           <div className="hero-anim inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-ink)] shadow-sm">
             <span className="flex h-2 w-2 rounded-full bg-[var(--color-brand)] animate-pulse" />
-            <span>⭐ Rated 4.9/5 Across 2,500+ Clients · AI-Powered Growth Agency</span>
+            <span>⭐ Rated 4.9/5 Across 3,200+ Clients · AI-Powered Growth Agency</span>
           </div>
 
           {/* Headline */}

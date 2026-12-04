@@ -177,7 +177,7 @@ export default async function CreativeDesignPage() {
               </div>
             </div>
             <div className="cd-card absolute bottom-10 left-4 rounded-full bg-[var(--color-accent-soft)] px-4 py-2 text-sm font-bold shadow-[var(--shadow-md)]" style={{ "--r": "-8deg", animationDelay: ".55s" } as CSSProperties}>
-              2,500+ assets delivered
+              3,200+ assets delivered
             </div>
           </div>
         </div>

@@ -28,7 +28,16 @@ export const viewport: Viewport = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSeo();
-  const img = s.ogImage ? [{ url: s.ogImage, width: 1200, height: 630, alt: s.ogImageAlt || s.siteName }] : undefined;
+  const img = s.ogImage
+    ? [
+        {
+          url: s.ogImage,
+          width: 1200,
+          height: 630,
+          alt: s.ogImageAlt || s.siteName,
+        },
+      ]
+    : undefined;
   return {
     metadataBase: new URL(s.siteUrl || "https://hoverbusinessservices.com"),
     alternates: {
@@ -43,16 +52,45 @@ export async function generateMetadata(): Promise<Metadata> {
     publisher: s.siteName,
     category: "business",
     formatDetection: { telephone: false, email: false, address: false },
-    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
-    verification: s.googleVerification ? { google: s.googleVerification } : undefined,
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
+    verification: s.googleVerification
+      ? { google: s.googleVerification }
+      : undefined,
     icons: { icon: s.favicon || "/icon.svg", apple: s.favicon || undefined },
-    openGraph: { type: "website", siteName: s.siteName, locale: "en_IN", url: "/", images: img },
-    twitter: { card: "summary_large_image", images: s.ogImage ? [s.ogImage] : undefined, site: s.twitterHandle || undefined },
+    openGraph: {
+      type: "website",
+      siteName: s.siteName,
+      locale: "en_IN",
+      url: "/",
+      images: img,
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: s.ogImage ? [s.ogImage] : undefined,
+      site: s.twitterHandle || undefined,
+    },
   };
 }
 
-export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const [company, seo, menu, footer] = await Promise.all([getCompany(), getSeo(), getSetting("menu"), getSetting("footer")]);
+export default async function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  const [company, seo, menu, footer] = await Promise.all([
+    getCompany(),
+    getSeo(),
+    getSetting("menu"),
+    getSetting("footer"),
+  ]);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -64,25 +102,68 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         logo: company.logo,
         email: company.email,
         telephone: company.phone,
-        address: { "@type": "PostalAddress", streetAddress: seo.orgStreet, addressLocality: seo.orgCity, postalCode: seo.orgPostal, addressCountry: seo.orgCountry },
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: seo.orgStreet,
+          addressLocality: seo.orgCity,
+          postalCode: seo.orgPostal,
+          addressCountry: seo.orgCountry,
+        },
         sameAs: Object.values(company.social).filter(Boolean),
-        contactPoint: [{ "@type": "ContactPoint", telephone: company.phone, contactType: "customer support", availableLanguage: ["en", "hi"] }],
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            telephone: company.phone,
+            contactType: "customer support",
+            availableLanguage: ["en", "hi"],
+          },
+        ],
       },
-      { "@type": "WebSite", "@id": `${seo.siteUrl}/#website`, url: seo.siteUrl, name: seo.siteName, inLanguage: "en-IN", publisher: { "@id": `${seo.siteUrl}/#organization` } },
+      {
+        "@type": "WebSite",
+        "@id": `${seo.siteUrl}/#website`,
+        url: seo.siteUrl,
+        name: seo.siteName,
+        inLanguage: "en-IN",
+        publisher: { "@id": `${seo.siteUrl}/#organization` },
+      },
     ],
   };
   return (
     <html lang="en-IN" className={`${jakarta.variable} ${inter.variable}`}>
       <body className="font-body antialiased" suppressHydrationWarning>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <Script
+          id="gtm"
+          strategy="afterInteractive"
+        >{`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MKWW2GDL');`}</Script>
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-MKWW2GDL"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         {seo.gaId ? (
           <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${seo.gaId}`} strategy="afterInteractive" />
-            <Script id="ga" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${seo.gaId}');`}</Script>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${seo.gaId}`}
+              strategy="afterInteractive"
+            />
+            <Script
+              id="ga"
+              strategy="afterInteractive"
+            >{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${seo.gaId}');`}</Script>
           </>
         ) : null}
         <SmoothScroll>
-          <SiteChrome company={company} menu={menu.items} footer={footer}>{children}</SiteChrome>
+          <SiteChrome company={company} menu={menu.items} footer={footer}>
+            {children}
+          </SiteChrome>
         </SmoothScroll>
       </body>
     </html>
