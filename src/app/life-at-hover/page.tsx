@@ -181,7 +181,7 @@ export default async function LifeAtHoverPage() {
 
       {/* PEOPLE */}
       {people.length > 0 && (
-        <section className="pb-16 md:pb-24">
+        <section className="pb-16 pt-10 md:pb-24">
           <div className="container-max">
             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <h2 className="font-display text-4xl font-extrabold tracking-tight">Some of the faces you will meet</h2>
