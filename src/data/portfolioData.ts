@@ -78,13 +78,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "Full technical SEO overhaul and localized keyword hierarchy",
       "Automated WhatsApp & CRM notification pipeline",
     ],
-    testimonial: {
-      quote:
-        "HBS completely transformed how institutional buyers perceive EFOS. Within 90 days of launching the new site, our pipeline of corporate contracts grew more than twofold.",
-      author: "Rajesh S.",
-      role: "Managing Director, EFOS Services",
-    },
-    liveUrl: "https://hoverbusinessservices.com/contact-us",
+    // testimonial: {
+    //   quote:
+    //     "HBS completely transformed how institutional buyers perceive EFOS. Within 90 days of launching the new site, our pipeline of corporate contracts grew more than twofold.",
+    //   author: "Rajesh S.",
+    //   role: "Managing Director, EFOS Services",
+    // },
+    // liveUrl: "https://hoverbusinessservices.com/contact-us",
   },
   {
     id: "printhutt",
@@ -118,13 +118,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "Integrated payment gateway with UPI fast-checkout and abandon recovery funnels",
       "Data-backed performance ad creative matrix across Instagram and Google Search",
     ],
-    testimonial: {
-      quote:
-        "Our previous agency was burning budget on vanity clicks. HBS stepped in, fixed our funnel friction, and scaled our monthly revenue to record levels.",
-      author: "Amit V.",
-      role: "Co-Founder, PrintHutt",
-    },
-    liveUrl: "https://hoverbusinessservices.com/contact-us",
+    // testimonial: {
+    //   quote:
+    //     "Our previous agency was burning budget on vanity clicks. HBS stepped in, fixed our funnel friction, and scaled our monthly revenue to record levels.",
+    //   author: "Amit V.",
+    //   role: "Co-Founder, PrintHutt",
+    // },
+    // liveUrl: "https://hoverbusinessservices.com/contact-us",
   },
   {
     id: "oncohealthmart",
@@ -158,13 +158,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "Google Business Profile optimization across medical hubs in major metropolitan areas",
       "Streamlined WhatsApp live order desk handling over 350+ prescription requests daily",
     ],
-    testimonial: {
-      quote:
-        "In oncology, trust is the only currency that matters. HBS designed a website where families feel supported, secure, and confident when purchasing critical medications.",
-      author: "Dr. K. Sharma",
-      role: "Chief Operating Officer, OncoHealthMart",
-    },
-    liveUrl: "https://hoverbusinessservices.com/contact-us",
+    // testimonial: {
+    //   quote:
+    //     "In oncology, trust is the only currency that matters. HBS designed a website where families feel supported, secure, and confident when purchasing critical medications.",
+    //   author: "Dr. K. Sharma",
+    //   role: "Chief Operating Officer, OncoHealthMart",
+    // },
+    // liveUrl: "https://hoverbusinessservices.com/contact-us",
   },
   {
     id: "dikshant",
@@ -198,13 +198,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "Targeted Google Search campaigns winning top ad positions for key civil service terms",
       "Comprehensive performance analytics dashboard tracking cost-per-enrolment",
     ],
-    testimonial: {
-      quote:
-        "The admission season was our most successful to date. HBS reduced our lead acquisition cost by over 60% while dramatically improving the quality of student inquiries.",
-      author: "P. Singhania",
-      role: "Director of Admissions, Dikshant IAS",
-    },
-    liveUrl: "https://hoverbusinessservices.com/contact-us",
+    // testimonial: {
+    //   quote:
+    //     "The admission season was our most successful to date. HBS reduced our lead acquisition cost by over 60% while dramatically improving the quality of student inquiries.",
+    //   author: "P. Singhania",
+    //   role: "Director of Admissions, Dikshant IAS",
+    // },
+    // liveUrl: "https://hoverbusinessservices.com/contact-us",
   },
   {
     id: "becho-gadi",
@@ -238,13 +238,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "Automated WhatsApp confirmation and live GPS inspection tracking",
       "Real-time dealership dashboard with instant auction bidding feeds",
     ],
-    testimonial: {
-      quote:
-        "The valuation flow built by HBS gave us an unmatched edge. Car owners love how effortless it is to get a transparent price quote within seconds.",
-      author: "Rohan M.",
-      role: "VP of Operations, Becho Gadi",
-    },
-    liveUrl: "https://hoverbusinessservices.com/contact-us",
+    // testimonial: {
+    //   quote:
+    //     "The valuation flow built by HBS gave us an unmatched edge. Car owners love how effortless it is to get a transparent price quote within seconds.",
+    //   author: "Rohan M.",
+    //   role: "VP of Operations, Becho Gadi",
+    // },
+    // liveUrl: "https://hoverbusinessservices.com/contact-us",
   },
   {
     id: "apto-solutions",
@@ -278,13 +278,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "SOC-2 compliance security trust center section",
       "Seamless bi-directional HubSpot CRM synchronization",
     ],
-    testimonial: {
-      quote:
-        "Our trial signups doubled within two weeks of launch. The interactive demo explains our product better than any 30-minute sales pitch.",
-      author: "Siddharth N.",
-      role: "Chief Product Officer, Apto",
-    },
-    liveUrl: "https://hoverbusinessservices.com/contact-us",
+    // testimonial: {
+    //   quote:
+    //     "Our trial signups doubled within two weeks of launch. The interactive demo explains our product better than any 30-minute sales pitch.",
+    //   author: "Siddharth N.",
+    //   role: "Chief Product Officer, Apto",
+    // },
+    // liveUrl: "https://hoverbusinessservices.com/contact-us",
   },
   {
     id: "grand-masala",
@@ -318,13 +318,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "Hyper-local Google Business Profile optimization across all 6 neighborhood branches",
       "Automated post-dining review reminder sequence generating steady 5-star ratings",
     ],
-    testimonial: {
-      quote:
-        "Every single weekend our tables are fully committed. HBS created a digital presence that matches the elegance of our physical dining rooms.",
-      author: "Vikram C.",
-      role: "Executive Director, Grand Masala",
-    },
-    liveUrl: "https://hoverbusinessservices.com/contact-us",
+    // testimonial: {
+    //   quote:
+    //     "Every single weekend our tables are fully committed. HBS created a digital presence that matches the elegance of our physical dining rooms.",
+    //   author: "Vikram C.",
+    //   role: "Executive Director, Grand Masala",
+    // },
+    // liveUrl: "https://hoverbusinessservices.com/contact-us",
   },
   {
     id: "interra-decors",
@@ -358,13 +358,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "Private invitation-only consultation booking system with project budget qualifier",
       "Digital brochure generator for VIP prospective homeowners",
     ],
-    testimonial: {
-      quote:
-        "Clients now walk into our design presentations already convinced of our caliber. The portfolio website establishes our authority before we even speak.",
-      author: "Ananya M.",
-      role: "Principal Architect, Interra Decors",
-    },
-    liveUrl: "https://hoverbusinessservices.com/contact-us",
+    // testimonial: {
+    //   quote:
+    //     "Clients now walk into our design presentations already convinced of our caliber. The portfolio website establishes our authority before we even speak.",
+    //   author: "Ananya M.",
+    //   role: "Principal Architect, Interra Decors",
+    // },
+    // liveUrl: "https://hoverbusinessservices.com/contact-us",
   },
 ];
 
