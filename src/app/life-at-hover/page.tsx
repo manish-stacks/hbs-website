@@ -149,7 +149,7 @@ export default async function LifeAtHoverPage() {
       </section>
 
       {/* A DAY AT HOVER */}
-      <section className="bg-[var(--color-surface)] py-16 md:py-24">
+      {/* <section className="bg-[var(--color-surface)] py-16 md:py-24">
         <div className="container-max grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <Coffee size={32} className="text-[var(--color-brand)]" />
@@ -165,10 +165,10 @@ export default async function LifeAtHoverPage() {
             ))}
           </ol>
         </div>
-      </section>
+      </section> */}
 
       {/* NUMBERS */}
-      <section className="py-16">
+      <section className="py-16 bg-[var(--color-surface)]">
         <div className="container-max grid grid-cols-2 gap-6 lg:grid-cols-4">
           {career.numbers.map((n) => (
             <div key={n.label} className="text-center">
