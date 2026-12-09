@@ -63,12 +63,27 @@ export function CaseStudies({ cmsWork }: { cmsWork?: Work[] }) {
   const list = all.filter((p) => cat === "all" || p.category === cat);
 
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
-    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); };
-  }, [open]);
+  if (!open) return;
+  const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
+
+  const html = document.documentElement;
+  const body = document.body;
+  const prev = { html: html.style.overflow, body: body.style.overflow, pr: body.style.paddingRight };
+
+  // scrollbar gayab hone par page jhatka na kare
+  const sbw = window.innerWidth - html.clientWidth;
+  html.style.overflow = "hidden";
+  body.style.overflow = "hidden";
+  if (sbw > 0) body.style.paddingRight = `${sbw}px`;
+
+  window.addEventListener("keydown", onKey);
+  return () => {
+    html.style.overflow = prev.html;
+    body.style.overflow = prev.body;
+    body.style.paddingRight = prev.pr;
+    window.removeEventListener("keydown", onKey);
+  };
+}, [open]);
 
   return (
     <>
@@ -107,8 +122,12 @@ export function CaseStudies({ cmsWork }: { cmsWork?: Work[] }) {
 
       {open && (
         <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60 backdrop-blur-sm sm:items-center sm:p-6" onClick={() => setOpen(null)}>
-          <div role="dialog" aria-modal="true" aria-label={open.name} onClick={(e) => e.stopPropagation()}
-            className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-3xl bg-white text-[var(--color-ink)] sm:rounded-3xl">
+         <div role="dialog" aria-modal="true" aria-label={open.name}
+  onClick={(e) => e.stopPropagation()}
+  onWheel={(e) => e.stopPropagation()}
+  onTouchMove={(e) => e.stopPropagation()}
+  data-lenis-prevent
+  className="max-h-[92vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-t-3xl bg-white text-[var(--color-ink)] sm:rounded-3xl">
             <div className="relative flex h-44 items-center justify-center border-b border-[var(--color-border)] bg-white p-6 md:h-52">
               <Cover src={open.image} name={open.name} />
               <button onClick={() => setOpen(null)} aria-label="Close case study" className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-[var(--shadow-md)]"><X size={18} /></button>
