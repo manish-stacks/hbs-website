@@ -63,9 +63,15 @@ export async function generateMetadata(): Promise<Metadata> {
         "max-video-preview": -1,
       },
     },
-    verification: s.googleVerification
-      ? { google: s.googleVerification }
-      : undefined,
+    // verification: s.googleVerification
+    //   ? { google: s.googleVerification }
+    //   : undefined,
+    verification: {
+      google: s.googleVerification || undefined,
+      other: {
+        "facebook-domain-verification": "14s9f53d99l5m5et5cqbef9vcat9ip",
+      },
+    },
     icons: { icon: s.favicon || "/icon.svg", apple: s.favicon || undefined },
     openGraph: {
       type: "website",
